@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventory Manager</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+<header>
+  <h1>Inventory Manager</h1>
+</header>
+
+<section class="dashboard">
+  <div class="card">
+    <h3>Total Products</h3>
+    <p id="totalProducts">0</p>
+  </div>
+  <div class="card">
+    <h3>Total Stock</h3>
+    <p id="totalStock">0</p>
+  </div>
+  <div class="card">
+    <h3>Total Profit</h3>
+    <p id="totalProfit">$0</p>
+  </div>
+  <div class="card alert">
+    <h3>Low Stock</h3>
+    <p id="lowStockCount">0</p>
+  </div>
+</section>
+
+<section class="search-section">
+  <input type="text" id="searchInput" placeholder="Search by name or SKU...">
+  <select id="categoryFilter">
+    <option value="">All Categories</option>
+  </select>
+</section>
+
+<section class="form-section">
+  <h2 id="formTitle">Add Product</h2>
+  <form id="productForm">
+    <input type="hidden" id="editIndex">
+    <input type="text" id="name" placeholder="Product Name" required>
+    <input type="text" id="sku" placeholder="SKU" required>
+    <input type="text" id="category" placeholder="Category" required>
+    <input type="number" id="costPrice" placeholder="Cost Price" required>
+    <input type="number" id="sellPrice" placeholder="Selling Price" required>
+    <input type="number" id="stock" placeholder="Stock Quantity" required>
+    <button type="submit">Save Product</button>
+  </form>
+</section>
+
+<section class="list-section">
+  <h2>Product List</h2>
+  <div id="productList"></div>
+</section>
+
+<script src="app.js"></script>
+
+
+
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("service-worker.js");
+}
+</script>
+</body>
+</html>
